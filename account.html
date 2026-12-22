@@ -1,0 +1,129 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Account logbook · Wingspan Approach</title>
+    <link rel="stylesheet" href="flight.css" />
+  </head>
+  <body>
+    <header>
+      <a class="brand" href="index.html">Wingspan Approach</a>
+      <nav>
+        <a href="study.html">Study</a> <a href="index.html#careers">Careers</a
+        ><a href="mock-test.html">Mock tests</a
+        ><a href="logbook.html">Logbook</a
+        ><a href="cpl-cost-calculator.html">CPL costs</a
+        ><a href="contact.html">Contact</a>
+      </nav>
+    </header>
+    <main>
+      <small>Personal records / server storage</small>
+      <h1>Account logbook</h1>
+      <p>
+        Separate from the <a href="logbook.html"><u>browser logbook</u></a
+        >. For training only. No automatic uploads. Use sample data until your
+        server is secured.
+      </p>
+      <p role="status" id="message"></p>
+      <form id="auth" hidden>
+        <article>
+          <h3>Sign in or create an account</h3>
+          <label
+            >Username (3–32 letters, numbers, _ or -)<input
+              autocomplete="username"
+              name="name"
+              pattern="[a-zA-Z0-9_\-]{3,32}"
+              required /></label
+          ><label
+            >Password (12–128 characters)<input
+              autocomplete="current-password"
+              type="password"
+              minlength="12"
+              maxlength="128"
+              name="password"
+              required
+          /></label>
+          <div class="row">
+            <button value="login">Sign in</button
+            ><button value="register">Create account</button>
+          </div>
+        </article>
+      </form>
+      <details id="recover" hidden>
+        <summary>Forgot your password?</summary>
+        <form id="restore">
+          <label
+            >Username<input
+              name="name"
+              autocomplete="username"
+              required /></label
+          ><label
+            >One-time recovery code<input
+              required
+              name="code"
+              autocomplete="off" /></label
+          ><label
+            >New password<input
+              type="password"
+              name="password"
+              autocomplete="new-password"
+              required
+              minlength="12"
+              maxlength="128" /></label
+          ><button>Reset password</button>
+        </form>
+      </details>
+      <section id="book" hidden>
+        <details>
+          <summary>Set up password recovery</summary>
+          <p>
+            Generate a single-use code before losing access. Save it offline.
+            Replacing it invalidates the previous code. Resetting signs out
+            every device.
+          </p>
+          <form id="issue">
+            <label
+              >Current password<input
+                type="password"
+                name="password"
+                autocomplete="current-password"
+                required /></label
+            ><button>Generate code</button>
+          </form>
+          <output id="secret"></output>
+        </details>
+        <div class="row">
+          <h2 id="who"></h2>
+          <button id="logout">Sign out</button>
+        </div>
+        <form id="entry">
+          <section class="grid">
+            <label>Flight date<input required name="date" type="date" /></label
+            ><label>Aircraft type<input required name="aircraft" /></label
+            ><label>Registration<input required name="registration" /></label
+            ><label>Pilot in command<input required name="pilot" /></label
+            ><label>Route<input required name="route" /></label
+            ><label
+              >Hours (decimal)<input
+                required
+                name="hours"
+                type="number"
+                min="0.1"
+                max="24"
+                step="0.1"
+            /></label>
+          </section>
+          <button>Save flight</button>
+        </form>
+        <button id="export">Export JSON</button>
+        <div id="records" class="grid"></div>
+      </section>
+      <script src="account.js"></script>
+    </main>
+    <footer class="row">
+      <a href="index.html">Wingspan Approach</a><a href="about.html">About us</a
+      ><a href="contact.html">Contact</a>
+    </footer>
+  </body>
+</html>

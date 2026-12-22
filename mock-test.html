@@ -307,6 +307,7 @@
         <div id="gradeMessage" class="mt-5 inline-block px-5 py-2 rounded-full text-sm font-semibold"></div>
         <!-- Action buttons -->
         <div class="mt-5 flex flex-wrap justify-center gap-3 no-print">
+          <button hidden id="retryMissed" onclick="generateTest(true)" class="btn-outline">Retry missed questions</button>
           <button onclick="generateTest()" class="btn-blue">Try Again</button>
           <button onclick="scrollToReview()" class="btn-outline">Review Answers ↓</button>
           <button onclick="downloadPDF()" class="btn-outline flex items-center gap-1">
