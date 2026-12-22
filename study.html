@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Study assistant · Wingspan Approach</title>
+    <link rel="stylesheet" href="flight.css" />
+  </head>
+  <body>
+    <header>
+      <a class="brand" href="index.html">Wingspan Approach</a>
+      <nav>
+        <a href="study.html">Study</a> <a href="index.html#careers">Careers</a
+        ><a href="mock-test.html">Mock tests</a
+        ><a href="logbook.html">Logbook</a
+        ><a href="cpl-cost-calculator.html">CPL costs</a
+        ><a href="contact.html">Contact</a>
+      </nav>
+    </header>
+    <main>
+      <small>Exam preparation / Question bank</small>
+      <h1>Study assistant</h1>
+      <p>
+        Search practice questions and reveal explanations. Matches come from the
+        Wingspan question bank. Verify material against current official
+        publications before exams.
+      </p>
+      <p id="mode">Local study mode · Question bank explanations</p>
+      <article>
+        <section class="grid">
+          <label
+            >Question or keyword<input
+              type="search"
+              id="query"
+              placeholder="What does DME measure?" /></label
+          ><label
+            >Subject<select id="subject">
+              <option value="">All subjects</option>
+            </select></label
+          >
+        </section>
+        <div class="row">
+          <button id="surprise">Random flashcard</button
+          ><a href="mock-test.html">Start a mock test →</a>
+        </div>
+      </article>
+      <p id="count" role="status"></p>
+      <section id="matches" class="grid"></section>
+      <script src="questions-bank.js"></script>
+      <script src="study.js"></script>
+    </main>
+    <footer class="row">
+      <a href="index.html">Wingspan Approach</a><a href="about.html">About us</a
+      ><a href="contact.html">Contact</a>
+    </footer>
+  </body>
+</html>

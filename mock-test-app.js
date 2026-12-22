@@ -3,7 +3,7 @@
 // Fix: event delegation + data-* attributes (no inline onclick strings)
 // ═══════════════════════════════════════════════════════
 // NOTE: jsPDF is accessed lazily inside downloadPDF() only — do NOT put it
-// at top level or it will crash the entire script if the CDN hasn't loaded.
+// at top level or it will crash the entire script if the library hasn't loaded.
 
 // ── State ─────────────────────────────────────────────
 let state = {
@@ -68,8 +68,8 @@ function updateAvailableCount() {
 }
 
 // ── Generate Test ─────────────────────────────────────
-function generateTest() {
-  const pool  = getFilteredPool();
+function generateTest(retry = false) {
+  const pool = retry ? state.missed : getFilteredPool();
   const count = parseInt(document.getElementById('countSelect').value);
 
   if (pool.length === 0) {
@@ -83,13 +83,17 @@ function generateTest() {
   const diffEl  = document.getElementById('difficultySelect');
   const typeEl  = document.getElementById('typeSelect');
 
-  const shuffled = [...pool].sort(() => Math.random() - 0.5);
-  state.questions = shuffled.slice(0, Math.min(count, pool.length));
+  const shuffled = [...pool];
+  for (let i = shuffled.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+    [shuffled[i], shuffled[j]] = [shuffled[j], shuffled[i]];
+  }
+  state.questions = retry ? shuffled : shuffled.slice(0, Math.min(count, pool.length));
   state.answers   = {};
   state.submitted = false;
   state.elapsed   = 0;
   state.config = {
-    topic:      topicEl.options[topicEl.selectedIndex].text,
+    topic:      retry ? "Review" : topicEl.options[topicEl.selectedIndex].text,
     difficulty: diffEl.options[diffEl.selectedIndex].text,
     type:       typeEl.options[typeEl.selectedIndex].text,
     count:      state.questions.length,
@@ -342,6 +346,10 @@ function submitTest() {
     }
   });
 
+  state.missed = state.questions.filter((q, idx) =>
+    !state.answers[idx] || normalise(state.answers[idx]) !== normalise(q.answer)
+  );
+  document.getElementById('retryMissed').hidden = !state.missed.length;
   saveHistory({ correct, wrong, skipped });
   renderReview(correct, wrong, skipped);
   setMode('review');
@@ -476,7 +484,14 @@ function setMode(mode) {
 function saveHistory(results) {
   try {
     let hist = JSON.parse(localStorage.getItem('ws_test_history') || '[]');
+    const subjects = {};
+    state.questions.forEach((q, i) => {
+      const stats = subjects[q.topic] ||= {correct:0,count:0};
+      stats.count++;
+      if (state.answers[i] && normalise(state.answers[i]) === normalise(q.answer)) stats.correct++;
+    });
     hist.unshift({
+      subjects,
       topic:      state.config.topic,
       difficulty: state.config.difficulty,
       count:      state.config.count,
@@ -491,7 +506,7 @@ function saveHistory(results) {
 
 // ── PDF ───────────────────────────────────────────────
 function downloadPDF() {
-  if (!window.jspdf) { alert('PDF library not loaded. Please check your internet connection.'); return; }
+  if (!window.jspdf) { alert('PDF library unavailable. Reload the page and try again.'); return; }
   const { jsPDF } = window.jspdf;
   const doc   = new jsPDF('p','mm','a4');
   const pw = 210, ph = 297, ml = 20, mr = 20;

@@ -31,3 +31,8 @@ build/
 .agent/
 _agents/
 _agent/
+
+__pycache__/
+*.sqlite3*
+.venv/
+.env

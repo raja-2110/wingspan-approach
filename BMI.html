@@ -1,38 +1,61 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
-<head>
-  <meta charset="UTF-8">
-  <title>BMI Calculator - Wingspan Approach</title>
-  <script src="https://cdn.tailwindcss.com"></script>
-</head>
-<body class="bg-gray-100 font-sans text-gray-800 flex items-center justify-center min-h-screen">
-  <div class="bg-white p-8 rounded-xl shadow-md max-w-md w-full">
-    <h2 class="text-2xl font-bold mb-6 text-center text-blue-800">Pilot BMI Eligibility Checker</h2>
-    
-    <label class="block mb-2">Height (in cm)</label>
-    <input id="height" type="number" class="w-full mb-4 px-4 py-2 border rounded" placeholder="e.g., 175">
-    
-    <label class="block mb-2">Weight (in kg)</label>
-    <input id="weight" type="number" class="w-full mb-6 px-4 py-2 border rounded" placeholder="e.g., 65">
-    
-    <button onclick="calculateBMI()" class="w-full bg-blue-600 text-white py-2 rounded hover:bg-blue-700 transition">Calculate BMI</button>
-    
-    <div id="result" class="mt-6 text-center text-lg font-semibold"></div>
-  </div>
-
-  <script>
-    function calculateBMI() {
-      const height = parseFloat(document.getElementById('height').value) / 100;
-      const weight = parseFloat(document.getElementById('weight').value);
-      const bmi = (weight / (height * height)).toFixed(1);
-      
-      let message = `Your BMI is ${bmi}. `;
-      if (bmi < 18.5) message += "Underweight – not within DGCA fitness range.";
-      else if (bmi <= 24.9) message += "Fit – within DGCA acceptable range.";
-      else message += "Overweight – medical clearance may be delayed.";
-      
-      document.getElementById('result').textContent = message;
-    }
-  </script>
-</body>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>BMI calculator · Wingspan Approach</title>
+    <link rel="stylesheet" href="flight.css" />
+  </head>
+  <body>
+    <header>
+      <a class="brand" href="index.html">Wingspan Approach</a>
+      <nav>
+        <a href="study.html">Study</a> <a href="index.html#careers">Careers</a
+        ><a href="mock-test.html">Mock tests</a
+        ><a href="logbook.html">Logbook</a
+        ><a href="cpl-cost-calculator.html">CPL costs</a
+        ><a href="contact.html">Contact</a>
+      </nav>
+    </header>
+    <main>
+      <small>Health / General information</small>
+      <h1>BMI calculator</h1>
+      <article>
+        <p>
+          BMI alone cannot establish fitness to fly. Consult an aviation medical
+          examiner for certification.
+        </p>
+        <form id="bmi">
+          <label
+            >Height in centimetres<input
+              required
+              type="number"
+              min="1"
+              step="any"
+              name="cm" /></label
+          ><label
+            >Weight in kilograms<input
+              required
+              type="number"
+              min="1"
+              step="any"
+              name="kg" /></label
+          ><button>Calculate BMI</button>
+          <h2 aria-live="polite" id="answer"></h2>
+        </form>
+      </article>
+      <script>
+        document.querySelector("#bmi").onsubmit = (e) => {
+          e.preventDefault();
+          const f = e.target.elements;
+          document.querySelector("#answer").textContent =
+            "BMI " + (f.kg.value / (f.cm.value / 100) ** 2).toFixed(1);
+        };
+      </script>
+    </main>
+    <footer class="row">
+      <a href="index.html">Wingspan Approach</a><a href="about.html">About us</a
+      ><a href="contact.html">Contact</a>
+    </footer>
+  </body>
 </html>
