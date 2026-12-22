@@ -28,7 +28,7 @@ jobs:
           docker build -t candidate .
           export SESSION_SECRET=$(openssl rand -hex 32)
           docker run -d --name smoke -e SESSION_SECRET -p 127.0.0.1:8080:8080 candidate
-          curl --fail --retry 6 --retry-connrefused http://127.0.0.1:8080/ -o /dev/null || { docker logs smoke; exit 1; }
+          curl --fail --retry 8 --retry-all-errors --retry-delay 2 --max-time 5 http://127.0.0.1:8080/ -o /dev/null || { docker logs smoke; exit 1; }
           python -m pip install playwright
           python -m playwright install --with-deps chromium
           python browser_check.py
