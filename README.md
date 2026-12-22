@@ -29,3 +29,7 @@ Sign in and open Set up password recovery. Confirm your password to create a one
 The dashboard totals subject results for recent attempts in this browser only. Older attempts without topic breakdowns are excluded. Browser data is shared by anyone using that profile.
 
 AI explanations are optional and disabled by default. To enable, set OPENAI_API_KEY on the server and optionally TUTOR_MODEL (default gpt-4.1-mini). This sends the selected question bank entry to OpenAI on a signed-in user's explicit click. Requests may incur charges. Configure provider budgets and restrict registration before enabling a public endpoint. Never put a provider key into the static pages. Run node build-bank.cjs after editing questions-bank.js and deploy both files together. The server expects the generated study-bank.json beside server.py. The test suite simulates the provider without making live requests.
+
+## Practice assets
+
+The practice page serves its own stylesheet and PDF library. Run `npm ci --ignore-scripts` and `sh build-assets.sh` after changing practice markup, styles or library versions. Commit the regenerated files. The browser test exercises mock-test submission and checks the downloaded PDF signature.

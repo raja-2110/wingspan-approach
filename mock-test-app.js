@@ -3,7 +3,7 @@
 // Fix: event delegation + data-* attributes (no inline onclick strings)
 // ═══════════════════════════════════════════════════════
 // NOTE: jsPDF is accessed lazily inside downloadPDF() only — do NOT put it
-// at top level or it will crash the entire script if the CDN hasn't loaded.
+// at top level or it will crash the entire script if the library hasn't loaded.
 
 // ── State ─────────────────────────────────────────────
 let state = {
@@ -506,7 +506,7 @@ function saveHistory(results) {
 
 // ── PDF ───────────────────────────────────────────────
 function downloadPDF() {
-  if (!window.jspdf) { alert('PDF library not loaded. Please check your internet connection.'); return; }
+  if (!window.jspdf) { alert('PDF library unavailable. Reload the page and try again.'); return; }
   const { jsPDF } = window.jspdf;
   const doc   = new jsPDF('p','mm','a4');
   const pw = 210, ph = 297, ml = 20, mr = 20;

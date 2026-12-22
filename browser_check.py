@@ -17,3 +17,11 @@ with sync_playwright() as p:
  a.set_viewport_size({'width':1024,'height':760})
  a.locator('.bars button').last.click()
  print('passed')
+ a.set_default_timeout(10000)
+ a.on('dialog',lambda dialog:dialog.accept())
+ a.goto('http://127.0.0.1:8080/mock-test.html')
+ a.get_by_text('Generate Test',exact=True).first.click()
+ a.get_by_text('Submit Test',exact=True).first.click()
+ with a.expect_download() as download:
+  a.get_by_text('Download PDF',exact=True).first.click()
+ assert download.value.path().read_bytes().startswith(b'%PDF-')

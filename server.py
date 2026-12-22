@@ -55,7 +55,7 @@ def headers(response):
 @app.get("/")
 @app.get("/<path:file>")
 def page(file="index.html"):
-    if not re.fullmatch(r"(?:careers/)?[\w-]+\.html|flight\.css|(?:account|questions-bank|mock-test-app|trends|study)\.js",file):
+    if not re.fullmatch(r"(?:careers/)?[\w-]+\.html|(?:practice|flight)\.css|(?:practice-pdf|account|questions-bank|mock-test-app|trends|study)\.js",file):
         abort(404)
     return send_from_directory(ROOT,file)
 
